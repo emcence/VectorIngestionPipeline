@@ -1,0 +1,43 @@
+{
+  "name": "Vector Ingestion (Python 3.11)",
+
+  // Use the project compose file so the chroma service starts with the container.
+  "dockerComposeFile": ["../compose.yml"],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+
+  // The devcontainer profile activates the app service defined in compose.yml.
+  "runServices": ["chroma"],
+
+  // --userns=keep-id maps the rootless Podman user to the host user,
+  // preventing permission mismatches on mounted workspace files.
+  "runArgs": ["--userns=keep-id"],
+
+  "remoteUser": "vscode",
+
+  // Sync requirements on every container start in case requirements.txt changed.
+  "postCreateCommand": "pip install --quiet -r requirements.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylance",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        },
+        "ruff.lint.args": ["--config=/workspace/pyproject.toml"],
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  }
+}

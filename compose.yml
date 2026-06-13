@@ -1,0 +1,41 @@
+services:
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v2/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Development container — started by VS Code Dev Containers, not by `compose up`.
+  # Run: `compose up chroma` for standalone use; the devcontainer brings in the app service.
+  app:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      # :z relabels the mount for SELinux (required on Fedora/RHEL with Podman).
+      - .:/workspace:z
+    working_dir: /workspace
+    depends_on:
+      chroma:
+        condition: service_healthy
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+    # Kept alive so Dev Containers can exec into it.
+    command: sleep infinity
+    profiles:
+      - devcontainer
+
+volumes:
+  chroma_data:

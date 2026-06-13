@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doc_001",
+    "title": "Introduction to Vector Databases",
+    "content": "Vector databases are specialized systems designed to store and query high-dimensional embeddings. Unlike relational databases that rely on exact matching, vector databases enable similarity search using distance metrics such as cosine similarity, dot product, and Euclidean distance. Common use cases include semantic search, recommendation systems, anomaly detection, and retrieval-augmented generation (RAG). Leading implementations include ChromaDB, Pinecone, Weaviate, Milvus, and pgvector. Indexing algorithms like HNSW and IVF-Flat trade recall accuracy for query speed, making index choice critical for production deployments.",
+    "source": "technical_blog",
+    "category": "databases",
+    "created_at": "2024-01-15"
+  },
+  {
+    "id": "doc_002",
+    "title": "ETL Pipeline Best Practices",
+    "content": "Extract, Transform, Load (ETL) pipelines form the backbone of modern data engineering. The extraction phase pulls raw data from heterogeneous sources including relational databases, REST APIs, file systems, and event streams. Transformation applies business logic: cleansing, deduplication, type casting, and normalization. The load phase persists processed records to target systems. Production-grade ETL requires idempotency so reruns are safe, schema validation to catch upstream changes early, and dead-letter queues for failed records. Observability via row-count checks, freshness SLAs, and lineage tracking catches silent failures before they reach consumers.",
+    "source": "engineering_guide",
+    "category": "data_engineering",
+    "created_at": "2024-02-01"
+  },
+  {
+    "id": "doc_003",
+    "title": "Text Chunking Strategies for RAG",
+    "content": "Chunking is the process of splitting long documents into smaller segments before embedding. Chunk size directly affects retrieval quality: small chunks improve precision but lose context, while large chunks retain context but dilute relevance signals. Fixed-size chunking splits by character count and is simple but breaks sentences mid-thought. Recursive chunking respects natural boundaries by trying paragraph, sentence, and word separators in order. Semantic chunking uses embedding similarity to group related sentences. Overlap between adjacent chunks ensures that sentences spanning chunk boundaries are represented in at least one chunk. A chunk size of 256-512 tokens with 10-15% overlap is a common starting point for dense passage retrieval.",
+    "source": "ml_blog",
+    "category": "nlp",
+    "created_at": "2024-03-10"
+  },
+  {
+    "id": "doc_004",
+    "title": "Embedding Models Overview",
+    "content": "Embeddings are dense vector representations that capture semantic meaning. Sentence-BERT models such as all-MiniLM-L6-v2 produce 384-dimensional vectors and offer a strong speed-quality tradeoff for English text. Larger models like all-mpnet-base-v2 produce 768-dimensional vectors with higher fidelity. OpenAI's text-embedding-3-small and text-embedding-3-large offer strong multilingual support via API. For domain-specific corpora, fine-tuning a base embedding model on in-domain sentence pairs using contrastive loss can significantly improve retrieval metrics. Embedding normalization ensures cosine similarity is equivalent to dot product, simplifying index configuration.",
+    "source": "ml_blog",
+    "category": "nlp",
+    "created_at": "2024-03-20"
+  },
+  {
+    "id": "doc_005",
+    "title": "CI/CD for ML Pipelines",
+    "content": "Continuous integration and delivery practices adapted for machine learning pipelines differ from traditional software CI in important ways. A model training CI job must version datasets, hyperparameters, and artifacts alongside code. Automated tests span unit tests for preprocessing logic, integration tests for the full training pipeline, and regression tests that compare new model metrics to a baseline stored in the model registry. Deployment gates can block a rollout if accuracy drops below threshold. Infrastructure-as-code tools like Terraform or Pulumi manage GPU cluster configuration reproducibly. Feature stores decouple feature engineering from model training, enabling shared, versioned features across teams.",
+    "source": "devops_guide",
+    "category": "mlops",
+    "created_at": "2024-04-05"
+  },
+  {
+    "id": "doc_006",
+    "title": "Vector Store Management and Operations",
+    "content": "Operating a vector store in production involves more than initial data load. Collections must be monitored for index staleness as new documents are added without triggering a full reindex. Soft-delete patterns mark vectors as inactive rather than removing them, preserving point-in-time query reproducibility. Metadata filtering allows hybrid search: retrieve candidates by embedding similarity, then narrow by structured fields like date range or category. Backup strategies for vector stores typically snapshot both the raw embedding data and the HNSW graph structure. Capacity planning must account for both storage (bytes per vector times collection size) and memory (HNSW graphs are loaded into RAM for fast traversal).",
+    "source": "engineering_guide",
+    "category": "databases",
+    "created_at": "2024-04-15"
+  }
+]
